@@ -1,0 +1,25 @@
+# Source files (we only publish dist/)
+src/
+tsconfig.json
+vite.config.ts
+
+# Documentation (internal)
+docs/
+HLD.md
+PUBLISHING.md
+CHANGELOG.md
+CLAUDE.md
+project-info.yaml
+
+# Development files
+node_modules/
+*.log
+.DS_Store
+.gitignore
+.git/
+
+# Keep these in published package
+!dist/
+!package.json
+!README.md
+!LICENSE

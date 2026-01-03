@@ -1,0 +1,102 @@
+name: stonescriptui-core
+type: library
+language: typescript
+framework: vite
+description: Lightweight TypeScript UI framework with Handlebars templates and module pattern
+
+# Package Information
+package:
+  name: "@progalaxyelabs/stonescriptui-core"
+  version: "0.1.0"
+  registry: npm
+
+# Repository
+repository:
+  type: git
+  url: https://github.com/progalaxyelabs/stonescriptui-core
+
+# Technology Stack
+tech_stack:
+  - TypeScript
+  - Handlebars
+  - Vite
+  - ES Modules
+
+# Key Features
+features:
+  - Module pattern (jQuery-style)
+  - Class-based components
+  - File-based templates (.hbs)
+  - File-based styles (.css)
+  - Type-safe state management
+  - Automatic event cleanup
+  - DOM/HTTP/Async utilities
+
+# Build & Development
+build:
+  command: npm run build
+  output_dir: dist
+  dev_command: npm run dev
+
+scripts:
+  build: "tsc && vite build"
+  dev: "vite build --watch"
+
+# Dependencies (Key)
+dependencies:
+  peer:
+    - handlebars: "^4.7.8"
+  dev:
+    - typescript: "^5.3.3"
+    - vite: "^5.0.10"
+    - vite-plugin-dts: "^3.7.0"
+    - "@types/node": "^25.0.2"
+
+# Entry Points
+entry_points:
+  main: src/index.ts
+  exports:
+    - Component (class)
+    - createComponent (function)
+    - Handlebars (re-export)
+    - Utilities (dom, http, events, asyncUtils)
+
+# Documentation
+documentation:
+  readme: README.md
+  hld: HLD.md
+  publishing_guide: PUBLISHING.md
+  env_guide: ENV-QUICK-REFERENCE.md
+
+# Project Structure
+structure:
+  src/Component.ts: Base class for class-based components
+  src/createComponent.ts: Factory function for module pattern
+  src/index.ts: Main exports
+  src/utils/helpers.ts: Utility functions
+
+# Publishing
+publishing:
+  platform: npm
+  access: public
+  prepublish: npm run build
+
+# Design Philosophy
+philosophy: |
+  Back to the basics - Simple module pattern like jQuery days,
+  combined with modern tools. No framework lock-in, full developer control.
+
+# Target Audience
+target_audience:
+  - Developers frustrated with Angular/React complexity
+  - jQuery developers wanting modern TypeScript
+  - Projects needing lightweight UI without framework overhead
+  - Traditional web developers preferring HTML in HTML files
+
+# License
+license: MIT
+author: Progalaxy E-Labs
+
+# Status
+status: active
+maturity: alpha
