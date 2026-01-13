@@ -72,9 +72,9 @@ await new Counter().init();
 import { Router } from '@progalaxyelabs/stonescriptui-core';
 
 const router = new Router({ mode: 'hash' }); // or 'history'
-router.add('/home', () => showHome());
-router.add('/user/:id', (params) => showUser(params.id));
-await router.start();
+router.register('/home', () => showHome());
+router.register('/user/:id', (params) => showUser(params.id));
+// Router starts automatically on instantiation
 ```
 
 ### State Management
@@ -82,9 +82,13 @@ await router.start();
 ```typescript
 import { Store } from '@progalaxyelabs/stonescriptui-core';
 
-const store = new Store({ user: null });
-const unsubscribe = store.subscribe((state) => console.log(state));
-store.setState({ user: { id: 1, name: 'John' } });
+interface AppState {
+  user: { id: number; name: string } | null;
+}
+
+const store = new Store<AppState>({ user: null });
+const unsubscribe = store.subscribe('user', (user) => console.log(user));
+store.set('user', { id: 1, name: 'John' });
 unsubscribe(); // Stop listening
 ```
 

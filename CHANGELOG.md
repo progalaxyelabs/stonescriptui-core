@@ -30,7 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - HTTP request utilities
 - Debounce/throttle utilities
 
-## [0.1.0] - 2025-12-16
+## [0.1.0] - 2024-12-16
 
 ### Added
 - Initial development version
@@ -42,7 +42,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## Version History
 
-### 0.1.0 (2025-12-16)
+### 0.1.0 (2024-12-16)
 - First development release
 - Core features implemented
 - Ready for internal testing

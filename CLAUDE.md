@@ -97,29 +97,34 @@ await comp.init();
 ## Router Usage
 
 ```typescript
-const router = new Router({ mode: 'hash' | 'history' });
+const router = new Router({ mode: 'hash' }); // or 'history'
+// Router starts automatically on instantiation
 
-router.add('/home', (params) => {
-    // Route handler
-}, {
-    guards: [authGuard],
-    lazy: () => import('./pages/home')
+router.register('/home', {
+    handler: (params) => {
+        // Route handler
+    },
+    guards: [authGuard]
 });
 
-await router.start();
-router.navigate('/home', { replace: true });
+router.navigate('/home');
 ```
 
 ## State Management (Store)
 
 ```typescript
-const store = new Store({ user: null, items: [] });
+interface AppState {
+    user: { id: number } | null;
+    items: any[];
+}
 
-const unsubscribe = store.subscribe((newState) => {
-    console.log('State updated:', newState);
+const store = new Store<AppState>({ user: null, items: [] });
+
+const unsubscribe = store.subscribe('user', (user) => {
+    console.log('User updated:', user);
 });
 
-store.setState({ user: { id: 1 } });
+store.set('user', { id: 1 });
 unsubscribe();
 ```
 
