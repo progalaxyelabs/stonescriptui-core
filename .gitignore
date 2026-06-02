@@ -40,3 +40,4 @@ temp/
 .env.local
 .env.*.local
 !.env.example
+.project-id
